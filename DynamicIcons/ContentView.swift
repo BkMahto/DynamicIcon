@@ -8,11 +8,21 @@
 import SwiftUI
 
 enum ImageAssets: String {
-    case Google = "AppIconGoogle"
-    case google
-    case Instagram = "AppIconInstagram"
+    case AppIconGoogle
+    case AppIconInstagram
     case instagram
     case earth
+
+    func imageName() -> String {
+        switch self {
+            case .AppIconGoogle:
+            return "google"
+        case .AppIconInstagram:
+            return "instagram"
+        default:
+            return ""
+        }
+    }
 }
 
 struct ContentView: View {
@@ -24,35 +34,39 @@ struct ContentView: View {
                 .scaledToFit()
                 .padding()
             Button("Back to Default") {
-                changeIcon(to: "AppIcon")
+                changeIcon(to: nil)
             }
             Text(currentIcon ?? "earth")
             HStack(spacing: 25) {
                 Button {
-                    changeIcon(to: ImageAssets.Google.rawValue)
+                    changeIcon(to: ImageAssets.AppIconGoogle.rawValue)
                 } label: {
                     VStack(spacing: 20) {
-                        Image(ImageAssets.google.rawValue)
+                        Image(ImageAssets.AppIconGoogle.imageName())
                             .resizable()
                             .scaledToFit()
                         Text("Select")
                     }
                 }
                 Button {
-                    changeIcon(to: ImageAssets.Instagram.rawValue)
+                    changeIcon(to: ImageAssets.AppIconInstagram.rawValue)
                 } label: {
                     VStack(spacing: 20) {
-                        Image(ImageAssets.instagram.rawValue)
+                        Image(ImageAssets.AppIconInstagram.imageName())
                             .resizable()
                             .scaledToFit()
                         Text("Select")
                     }
                 }
-                VStack(spacing: 20) {
-                    Image(currentIcon?.lowercased() ?? "earth")
-                        .resizable()
-                        .scaledToFit()
-                    Text("Selected Icon")
+                Button {
+                    changeIcon(to: "Google.icon")
+                } label: {
+                    VStack(spacing: 20) {
+                        Image("Google")
+                            .resizable()
+                            .scaledToFit()
+                        Text("Select")
+                    }
                 }
             }
             .padding()
@@ -64,8 +78,7 @@ struct ContentView: View {
             print("UIApplication.shared.supportsAlternateIcons: \(UIApplication.shared.supportsAlternateIcons)")
             return
         }
-
-        DispatchQueue.main.async {
+//        DispatchQueue.main.async {
             let current = UIApplication.shared.alternateIconName
             if current != iconName {
                 UIApplication.shared.setAlternateIconName(iconName) { error in
@@ -76,7 +89,7 @@ struct ContentView: View {
                     }
                 }
             }
-        }
+//        }
     }
 }
 
